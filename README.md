@@ -89,13 +89,22 @@ sudo pacman -S pkgconf libxkbcommon wayland openssl alsa-lib
 
 #### Compile and Install
 
-Clone the repository and use `just` to install:
+You need the Rust toolchain and [`just`](https://github.com/casey/just)
+(`cargo install just`, or `sudo pacman -S just` / `brew install just`):
 
 ```bash
 git clone https://github.com/marcossl10/cosmic-radio-applet.git
 cd cosmic-radio-applet
-sudo just install
+just build-release
+sudo just install-only
 ```
+
+> **Why build and install separately?** Running `cargo` as root (e.g.
+> `sudo just install`) fails with rustup-installed toolchains: `cargo`
+> lives in `~/.cargo/bin`, which is outside sudo's `PATH`, and rustup has
+> no default toolchain configured for root. Build as your regular user and
+> only copy files with `sudo just install-only`. (`sudo just install` still
+> works if Rust is installed system-wide via your distro's packages.)
 
 #### NixOS Installation
 

@@ -27,6 +27,10 @@ run *args:
     env RUST_BACKTRACE=full cargo run --release {{args}}
 
 install: build-release
+    @just install-only
+
+# Install pre-built files as root (run after `just build-release`)
+install-only:
     install -Dm0755 {{ cargo-target-dir / 'release' / name }} {{bin-dst}}
     install -Dm0644 resources/app.desktop {{desktop-dst}}
     install -Dm0644 resources/app.metainfo.xml {{appdata-dst}}
